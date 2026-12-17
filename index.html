@@ -1,0 +1,1175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>National Moringa Value Chain Farmer Form</title>
+<meta name="claude:search" content="Farmer data collection form for the National Moringa Value Chain. Record farmer, contact, location and production details. Green leaf-themed online registration form with saved records and CSV download.">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  color-scheme:light;
+  --bg:#f7f4e4;
+  --card:#ffffff;
+  --ink:#1d2a1f;
+  --muted:#566357;
+  --leaf:#1f5c36;
+  --on:#ffffff;
+  --pod:#d9a520;
+  --line:#b9c6b3;
+  --a1:#1b6b35;
+  --a2:#0b6178;
+  --a3:#9a4a1c;
+  --a4:#156082;
+  --tint:8%;
+  --req:#c62828;
+  --err:#b71c1c;
+  --err-bg:#fdf2f2;
+  --ok:#1b5e20;
+  --ok-border:#2e7d32;
+  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0e1710;
+    --card:#19251c;
+    --ink:#e8efe4;
+    --muted:#a9b8a8;
+    --leaf:#8fcf8a;
+    --on:#10200f;
+    --line:#405243;
+    --a1:#8fd27f;
+    --a2:#79cbe0;
+    --a3:#f0ae79;
+    --a4:#79cbe0;
+    --tint:11%;
+    --req:#ff6b6b;
+    --err:#ff8a80;
+    --err-bg:#2c1515;
+    --ok:#81c784;
+    --ok-border:#66bb6a;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0e1710;
+  --card:#19251c;
+  --ink:#e8efe4;
+  --muted:#a9b8a8;
+  --leaf:#8fcf8a;
+  --on:#10200f;
+  --line:#405243;
+  --a1:#8fd27f;
+  --a2:#79cbe0;
+  --a3:#f0ae79;
+  --a4:#79cbe0;
+  --tint:11%;
+  --req:#ff6b6b;
+  --err:#ff8a80;
+  --err-bg:#2c1515;
+  --ok:#81c784;
+  --ok-border:#66bb6a;
+}
+
+*{box-sizing:inherit}
+body{
+  margin:0;
+  background:linear-gradient(160deg,color-mix(in srgb,#8cc63f 22%,var(--bg)),var(--bg) 30rem) var(--bg);
+  color:var(--ink);
+  font:1.05rem/1.5 "Source Sans 3",sans-serif;
+  min-height:100vh;
+}
+main{
+  max-width:46rem;
+  margin:auto;
+  padding:1rem;
+  transition:filter .35s ease;
+}
+main.blurred{
+  filter:blur(8px);
+  pointer-events:none;
+  user-select:none;
+}
+
+/* Header preserving original BETP/FAO aesthetic */
+header{
+  position:relative;
+  overflow:hidden;
+  color:#fff;
+  background:linear-gradient(115deg,#0e2841 25%,#156082 62%,#2a7a38);
+  padding:2.2rem 1.5rem;
+  border-radius:2rem .4rem;
+  border-bottom:.5rem solid #e97132;
+  box-shadow:0 .6rem 1.4rem #0003;
+}
+header h1,header p{position:relative;max-width:88%}
+header::before,header::after{
+  content:"";
+  position:absolute;
+  width:7rem;
+  height:3.5rem;
+  border-radius:100% 0;
+  background:#a8d84e;
+  opacity:.35;
+  right:-1rem;
+  top:.6rem;
+  transform:rotate(-25deg);
+}
+header::after{
+  background:#f2c230;
+  right:1.8rem;
+  top:auto;
+  bottom:-.8rem;
+  transform:rotate(20deg);
+}
+.badge{
+  display:inline-block;
+  position:relative;
+  background:#e97132;
+  color:#1b0d00;
+  font-weight:700;
+  font-size:.9rem;
+  border-radius:.4rem;
+  padding:.2rem .7rem;
+  margin-bottom:.7rem;
+}
+h1,h2,h3{font-family:Bitter,serif;line-height:1.25;margin:0}
+h1{font-size:1.85rem}
+header p{margin:.5rem 0 0;opacity:.95}
+
+/* Step Progress Indicator */
+.progress-wrap{
+  margin:1.5rem 0 .5rem;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:.75rem;
+  padding:1rem;
+  box-shadow:0 .2rem .6rem #00000012;
+}
+.steps{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  position:relative;
+  gap:.25rem;
+}
+.steps::before{
+  content:"";
+  position:absolute;
+  top:1rem;
+  left:1.5rem;
+  right:1.5rem;
+  height:3px;
+  background:var(--line);
+  z-index:0;
+}
+.step-item{
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  flex:1;
+  font-size:.8rem;
+  color:var(--muted);
+  font-weight:600;
+}
+.step-num{
+  width:2rem;
+  height:2rem;
+  border-radius:50%;
+  background:var(--card);
+  border:2px solid var(--line);
+  color:var(--muted);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  margin-bottom:.35rem;
+  transition:all .25s ease;
+}
+.step-item.active .step-num{
+  background:var(--leaf);
+  border-color:var(--leaf);
+  color:var(--on);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--leaf) 22%,transparent);
+}
+.step-item.active{color:var(--ink)}
+.step-item.done .step-num{
+  background:var(--ok-border);
+  border-color:var(--ok-border);
+  color:#fff;
+}
+.step-item.done{color:var(--ok)}
+
+/* Overview Card */
+.overview-card{
+  background:var(--card);
+  border:1px solid color-mix(in srgb,var(--a2) 35%,transparent);
+  border-left:.45rem solid var(--a2);
+  border-radius:.6rem;
+  padding:1.2rem 1.3rem;
+  margin:1.2rem 0 .4rem;
+  box-shadow:0 .25rem .8rem #00000014;
+}
+.overview-card h2{
+  color:var(--a2);
+  font-size:1.25rem;
+  margin-bottom:.5rem;
+}
+.overview-card p{margin:.4rem 0;font-size:.98rem}
+.req-note{
+  margin-top:.7rem !important;
+  font-size:.9rem !important;
+  color:var(--muted);
+  background:color-mix(in srgb,var(--a2) 6%,var(--card));
+  padding:.45rem .7rem;
+  border-radius:.35rem;
+  display:inline-block;
+}
+
+/* Form Steps & Fieldsets */
+.form-step{
+  display:none;
+  animation:fadeIn .3s ease;
+}
+.form-step.active{
+  display:block;
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+fieldset{
+  --a:var(--a1);
+  background:color-mix(in srgb,var(--a) var(--tint),var(--card));
+  border:1px solid color-mix(in srgb,var(--a) 35%,transparent);
+  border-left:.45rem solid var(--a);
+  border-radius:.6rem;
+  margin:1.3rem 0;
+  padding:1.2rem 1rem 1rem;
+  display:grid;
+  gap:1rem 1.1rem;
+  grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr));
+  min-width:0;
+  box-shadow:0 .25rem .8rem #0000001a;
+}
+fieldset.accent-2{--a:var(--a2)}
+fieldset.accent-3{--a:var(--a3)}
+fieldset.accent-4{--a:var(--a4)}
+legend{
+  font:700 1rem Bitter,serif;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  background:var(--a);
+  color:var(--on);
+  border:0;
+  border-radius:1rem .2rem;
+  padding:.3rem .85rem;
+}
+
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:.25rem;
+}
+label,.q{
+  display:flex;
+  flex-direction:column;
+  gap:.25rem;
+  font-weight:600;
+  font-size:.98rem;
+}
+.label-row{
+  display:inline-flex;
+  align-items:baseline;
+  gap:.25rem;
+  flex-wrap:wrap;
+}
+.req{
+  color:var(--req);
+  font-weight:700;
+  font-size:1.05em;
+}
+input,select,textarea{
+  font:inherit;
+  font-weight:400;
+  color:var(--ink);
+  background:var(--card);
+  border:1.5px solid color-mix(in srgb,var(--a,var(--leaf)) 40%,var(--line));
+  border-radius:.38rem;
+  padding:.6rem .65rem;
+  width:100%;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+input:focus,select:focus,textarea:focus{
+  outline:none;
+  border-color:var(--a,var(--leaf));
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--a,var(--leaf)) 25%,transparent);
+}
+input.is-invalid,select.is-invalid,textarea.is-invalid{
+  border-color:var(--req);
+  background:var(--err-bg);
+}
+input.is-valid,select.is-valid,textarea.is-valid{
+  border-color:var(--ok-border);
+}
+.wide{grid-column:1/-1}
+.opts{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.5rem 1.2rem;
+  margin-top:.2rem;
+}
+.opts label,.check{
+  flex-direction:row;
+  align-items:flex-start;
+  gap:.5rem;
+  font-weight:400;
+  cursor:pointer;
+}
+.opts input,.check input{
+  width:auto;
+  margin-top:.25rem;
+  accent-color:var(--a,var(--leaf));
+  transform:scale(1.1);
+}
+.err-msg{
+  color:var(--err);
+  font-size:.86rem;
+  font-weight:600;
+  min-height:1.1em;
+  display:none;
+}
+.err-msg.show{
+  display:block;
+}
+.hint{
+  color:var(--muted);
+  font-size:.84rem;
+  font-weight:400;
+}
+
+/* Navigation Buttons */
+.nav-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:.8rem;
+  margin:1.2rem 0 .5rem;
+  flex-wrap:wrap;
+}
+button{
+  font:600 1.05rem "Source Sans 3",sans-serif;
+  background:var(--leaf);
+  color:var(--on);
+  border:0;
+  border-radius:1.4rem .3rem;
+  padding:.75rem 1.5rem;
+  cursor:pointer;
+  transition:transform .12s ease,opacity .2s ease,box-shadow .2s ease;
+}
+button:hover:not(:disabled){
+  transform:translateY(-1px);
+  box-shadow:0 .3rem .7rem #0002;
+}
+button:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+.btn-back{
+  background:transparent;
+  color:var(--ink);
+  border:1.5px solid var(--line);
+}
+.btn-back:hover:not(:disabled){
+  background:color-mix(in srgb,var(--line) 20%,transparent);
+}
+#send{
+  flex:1;
+  min-width:12rem;
+  color:#2a1c00;
+  background:linear-gradient(90deg,#f6cf45,#eaa221);
+  box-shadow:0 .35rem .9rem #0003;
+  font-weight:700;
+}
+#msg{
+  font-weight:600;
+  min-height:1.5em;
+  margin:.6rem 0;
+  padding:.6rem .8rem;
+  border-radius:.4rem;
+  display:none;
+}
+#msg.show{display:block}
+#msg.ok{
+  color:var(--ok);
+  background:color-mix(in srgb,var(--ok-border) 12%,var(--card));
+  border:1px solid var(--ok-border);
+}
+#msg.err{
+  color:var(--err);
+  background:var(--err-bg);
+  border:1px solid var(--req);
+}
+
+#admin{
+  border-top:1px solid var(--line);
+  margin-top:2rem;
+  padding-top:1rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.8rem;
+}
+#admin[hidden]{display:none}
+#dl{
+  background:var(--a2);
+  color:#fff;
+  font-size:.95rem;
+  padding:.55rem 1.1rem;
+}
+
+/* Consent & Privacy Modals */
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(14,40,65,0.62);
+  backdrop-filter:blur(4px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:1rem;
+  z-index:1000;
+  opacity:1;
+  transition:opacity .3s ease,visibility .3s ease;
+}
+.modal-backdrop.hidden{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+.modal-card{
+  background:var(--card);
+  color:var(--ink);
+  width:100%;
+  max-width:34rem;
+  border-radius:1rem;
+  overflow:hidden;
+  box-shadow:0 1.2rem 3rem rgba(0,0,0,0.35);
+  border:1px solid var(--line);
+  animation:popIn .28s ease;
+}
+@keyframes popIn{
+  from{opacity:0;transform:scale(.95)}
+  to{opacity:1;transform:scale(1)}
+}
+.modal-header{
+  background:linear-gradient(115deg,#0e2841 25%,#156082 70%,#2a7a38);
+  color:#fff;
+  padding:1.2rem 1.4rem;
+  border-bottom:.35rem solid #e97132;
+}
+.modal-header h2{font-size:1.3rem}
+.modal-header p{margin:.25rem 0 0;font-size:.88rem;opacity:.9}
+.modal-body{
+  padding:1.3rem 1.4rem;
+  max-height:60vh;
+  overflow-y:auto;
+  font-size:.98rem;
+}
+.modal-body p{margin:.5rem 0}
+.privacy-link{
+  color:var(--a2);
+  font-weight:700;
+  text-decoration:underline;
+  cursor:pointer;
+}
+.modal-consent-box{
+  margin-top:1rem;
+  padding:.85rem;
+  background:color-mix(in srgb,var(--a1) 7%,var(--card));
+  border:1px solid color-mix(in srgb,var(--a1) 30%,var(--line));
+  border-radius:.5rem;
+}
+.modal-consent-box label{
+  flex-direction:row;
+  align-items:flex-start;
+  gap:.6rem;
+  font-weight:600;
+  cursor:pointer;
+}
+.modal-consent-box input{
+  width:auto;
+  margin-top:.2rem;
+  transform:scale(1.15);
+  accent-color:var(--leaf);
+}
+.modal-footer{
+  padding:1rem 1.4rem;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:flex-end;
+  gap:.7rem;
+  background:color-mix(in srgb,var(--bg) 45%,var(--card));
+}
+.privacy-modal{z-index:1100}
+
+@media(max-width:520px){
+  header{padding:1.6rem 1.1rem}
+  header h1,header p{max-width:100%}
+  .step-label{font-size:.7rem}
+  .nav-row{flex-direction:column-reverse;align-items:stretch}
+  .nav-row button{width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- Data Protection Act 2024 Consent Modal -->
+<div id="consentModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 id="consentTitle">Data Protection Act Consent</h2>
+      <p>Ministry of Finance (MoF) &bull; Botswana Economic Transformation Programme (BETP)</p>
+    </div>
+    <div class="modal-body">
+      <p>By submitting your personal data, you acknowledge and consent to the collection and processing of such data by the Ministry of Finance (MoF) through the Botswana Economic Transformation Programme (BETP) and in accordance with the Data Protection Act, 2024 and for purposes set out herein.</p>
+      <p>
+        <a href="#privacy-statement" id="openPrivacy" class="privacy-link">Read the Privacy Statement</a>
+        for further information on how your data will be processed.
+      </p>
+      <div class="modal-consent-box">
+        <label for="dpaConsent">
+          <input type="checkbox" id="dpaConsent">
+          <span>I consent to the collection and processing of my personal data.</span>
+        </label>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" id="continueBtn" disabled>Continue to Form</button>
+    </div>
+  </div>
+</div>
+
+<!-- Nested Privacy Statement Preview Modal -->
+<div id="privacyModal" class="modal-backdrop privacy-modal hidden" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 id="privacyTitle">Privacy Statement Summary</h2>
+      <p>Moringa Value Chain Development Initiative</p>
+    </div>
+    <div class="modal-body">
+      <p><strong>Data Controller:</strong> The Ministry of Finance (MoF), implemented with the Food and Agriculture Organization (FAO) and BETP.</p>
+      <p><strong>Purpose:</strong> To identify, assess, and select farmers and aggregators for the Moringa Farmers and Aggregators Training Programme.</p>
+      <p><strong>Your Rights (Data Protection Act, 2024):</strong> You have the right to access, correct, object to processing, request deletion, or withdraw consent at any time. Complaints may be lodged with the Information and Data Protection Commission.</p>
+      <p><strong>Contact the Data Protection Officer:</strong><br>
+        Telephone: <strong>395 0100</strong><br>
+        Email: <strong>mofdataprotection@gov.bw</strong>
+      </p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" id="closePrivacy">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Main Application (blurred until consent is given) -->
+<main id="appMain" class="blurred" inert>
+  <header>
+    <span class="badge">BETP | FAO-supported Project</span>
+    <h1>National Moringa Value Chain</h1>
+    <p>Farmer data collection form: Development of a Resilient Moringa Value Chain in Botswana (BETP, FAO-supported)</p>
+  </header>
+
+  <!-- Step Progress Indicator -->
+  <nav class="progress-wrap" aria-label="Form progress">
+    <div class="steps">
+      <div class="step-item active" data-step-ind="0">
+        <span class="step-num">1</span>
+        <span class="step-label">Overview &amp; Farmer</span>
+      </div>
+      <div class="step-item" data-step-ind="1">
+        <span class="step-num">2</span>
+        <span class="step-label">Contact &amp; Location</span>
+      </div>
+      <div class="step-item" data-step-ind="2">
+        <span class="step-num">3</span>
+        <span class="step-label">Production</span>
+      </div>
+      <div class="step-item" data-step-ind="3">
+        <span class="step-num">4</span>
+        <span class="step-label">Declaration</span>
+      </div>
+    </div>
+  </nav>
+
+  <form id="f" novalidate>
+    <!-- STEP 1: Overview & Section A -->
+    <section class="form-step active" data-step="0">
+      <div class="overview-card">
+        <h2>Overview of the Project</h2>
+        <p>Welcome to the <strong>Moringa Value Chain Development Initiative</strong>. This programme is run by the <strong>Ministry of Finance (MoF)</strong> through the <strong>Botswana Economic Transformation Programme (BETP)</strong> with support from the <strong>Food and Agriculture Organization (FAO)</strong>.</p>
+        <p>The information collected in this form is used to identify, assess, and select farmers and aggregators to participate in the Moringa Farmers and Aggregators Training Programme.</p>
+        <p class="req-note">All fields marked with a red asterisk (<span class="req">*</span>) are mandatory.</p>
+      </div>
+
+      <fieldset>
+        <legend>A. Farmer details</legend>
+
+        <div class="field wide">
+          <label for="company"><span class="label-row">1. Company name <span class="req">*</span></span></label>
+          <input id="company" name="company" required placeholder="Write “None” if not registered">
+          <span class="err-msg" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="owner"><span class="label-row">2. Project owner <span class="req">*</span></span></label>
+          <input id="owner" name="owner" required>
+          <span class="err-msg" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="sex"><span class="label-row">3. Gender <span class="req">*</span></span></label>
+          <select id="sex" name="sex" required>
+            <option value="">Choose</option>
+            <option>Male</option>
+            <option>Female</option>
+          </select>
+          <span class="err-msg" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="id_number"><span class="label-row">4. Identity number (Omang or passport) <span class="req">*</span></span></label>
+          <input id="id_number" name="id_number" required placeholder="e.g. 123456789 or passport no.">
+          <span class="err-msg" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="email"><span class="label-row">Email (optional contact)</span></label>
+          <input id="email" name="email" type="email" placeholder="name@example.com">
+          <span class="err-msg" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="dob"><span class="label-row">5. Date of birth <span class="req">*</span></span></label>
+          <input id="dob" name="dob" type="date" required>
+          <span class="err-msg" role="alert"></span>
+        </div>
+      </fieldset>
+
+      <div class="nav-row">
+        <span></span>
+        <button type="button" class="btn-next">Next: Contact &amp; Location &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STEP 2: Section B -->
+    <section class="form-step" data-step="1">
+      <fieldset class="accent-2">
+        <legend>B. Contact and location</legend>
+
+        <div class="field">
+          <label for="phone"><span class="label-row">6. Phone number <span class="req">*</span></span></label>
+          <input id="phone" name="phone" type="tel" required placeholder="+267 71 234 567">
+          <span class="err-msg" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="district"><span class="label-row">9. District <span class="req">*</span></span></label>
+          <select id="district" name="district" required>
+            <option value="">Choose</option>
+            <option>Central</option>
+            <option>Chobe</option>
+            <option>Ghanzi</option>
+            <option>Kgalagadi</option>
+            <option>Kgatleng</option>
+            <option>Kweneng</option>
+            <option>North East</option>
+            <option>North West</option>
+            <option>South East</option>
+            <option>Southern</option>
+          </select>
+          <span class="err-msg" role="alert"></span>
+        </div>
+
+        <div class="field wide">
+          <label for="physical"><span class="label-row">7. Physical address <span class="req">*</span></span></label>
+          <textarea id="physical" name="physical" rows="2" required></textarea>
+          <span class="err-msg" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="postal"><span class="label-row">8. Postal address <span class="req">*</span></span></label>
+          <input id="postal" name="postal" required>
+          <span class="err-msg" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="area"><span class="label-row">10. District area <span class="req">*</span></span></label>
+          <input id="area" name="area" required placeholder="Ward or lands">
+          <span class="err-msg" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="project_location"><span class="label-row">Project location <span class="req">*</span></span></label>
+          <input id="project_location" name="project_location" required>
+          <span class="err-msg" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="nearest_district"><span class="label-row">Nearest district location <span class="req">*</span></span></label>
+          <input id="nearest_district" name="nearest_district" required placeholder="Nearest district town or centre">
+          <span class="err-msg" role="alert"></span>
+        </div>
+      </fieldset>
+
+      <div class="nav-row">
+        <button type="button" class="btn-back">&larr; Back</button>
+        <button type="button" class="btn-next">Next: Moringa Production &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: Section C -->
+    <section class="form-step" data-step="2">
+      <fieldset class="accent-3">
+        <legend>C. Moringa production</legend>
+
+        <div class="field">
+          <label for="hectares"><span class="label-row">11. Hectares (ha) dedicated for Moringa <span class="req">*</span></span></label>
+          <input id="hectares" name="hectares" type="number" min="0" step="any" required>
+          <span class="err-msg" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="ha_planted"><span class="label-row">Hectares (ha) planted <span class="req">*</span></span></label>
+          <input id="ha_planted" name="ha_planted" type="number" min="0" step="any" required>
+          <span class="err-msg" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="trees"><span class="label-row">Number of trees planted <span class="req">*</span></span></label>
+          <input id="trees" name="trees" type="number" min="0" step="1" required>
+          <span class="err-msg" role="alert"></span>
+        </div>
+
+        <div class="field wide" data-group="source">
+          <div class="q"><span class="label-row">Water source (tick all that apply) <span class="req">*</span></span></div>
+          <div class="opts">
+            <label><input type="checkbox" name="source" value="Borehole">Borehole</label>
+            <label><input type="checkbox" name="source" value="River or stream">River or stream</label>
+            <label><input type="checkbox" name="source" value="Dam">Dam</label>
+            <label><input type="checkbox" name="source" value="Piped water">Piped water</label>
+            <label><input type="checkbox" name="source" value="Rainwater harvesting">Rainwater harvesting</label>
+            <label><input type="checkbox" name="source" value="Other">Other (explain in notes)</label>
+          </div>
+          <span class="err-msg" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="quality"><span class="label-row">12. Water quality <span class="req">*</span></span></label>
+          <select id="quality" name="quality" required>
+            <option value="">Choose</option>
+            <option>Good (fresh)</option>
+            <option>Fair (slightly salty)</option>
+            <option>Poor (salty)</option>
+            <option>Not tested</option>
+          </select>
+          <span class="err-msg" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="quantity"><span class="label-row">13. Water quantity <span class="req">*</span></span></label>
+          <select id="quantity" name="quantity" required>
+            <option value="">Choose</option>
+            <option>Enough all year</option>
+            <option>Enough part of the year</option>
+            <option>Not enough</option>
+          </select>
+          <span class="err-msg" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="quality_basis">Water quality basis, e.g. test results (optional)</label>
+          <input id="quality_basis" name="quality_basis">
+          <span class="err-msg" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="supply">Estimated supply, e.g. litres per day (optional)</label>
+          <input id="supply" name="supply">
+          <span class="err-msg" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="organic"><span class="label-row">15. Land certified organic <span class="req">*</span></span></label>
+          <select id="organic" name="organic" required>
+            <option value="">Choose</option>
+            <option>Yes</option>
+            <option>No</option>
+            <option>In progress</option>
+          </select>
+          <span class="err-msg" role="alert"></span>
+        </div>
+
+        <div class="field wide" data-group="irrigation">
+          <div class="q"><span class="label-row">14. Irrigation systems in place <span class="req">*</span></span></div>
+          <div class="opts">
+            <label><input type="checkbox" name="irrigation" value="Drip">Drip</label>
+            <label><input type="checkbox" name="irrigation" value="Sprinkler">Sprinkler</label>
+            <label><input type="checkbox" name="irrigation" value="Furrow or flood">Furrow or flood</label>
+            <label><input type="checkbox" name="irrigation" value="Hand watering">Hand watering</label>
+            <label><input type="checkbox" name="irrigation" value="None">None (rain-fed)</label>
+          </div>
+          <span class="err-msg" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="cert_body">Certifying body (if certified, optional)</label>
+          <input id="cert_body" name="cert_body">
+          <span class="err-msg" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="cert_no">Certificate number (optional)</label>
+          <input id="cert_no" name="cert_no">
+          <span class="err-msg" role="alert"></span>
+        </div>
+
+        <div class="field wide">
+          <label for="notes">Notes (optional)</label>
+          <textarea id="notes" name="notes" rows="2"></textarea>
+          <span class="err-msg" role="alert"></span>
+        </div>
+      </fieldset>
+
+      <div class="nav-row">
+        <button type="button" class="btn-back">&larr; Back</button>
+        <button type="button" class="btn-next">Next: Declaration &amp; Submit &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STEP 4: Section D Declaration & Submit -->
+    <section class="form-step" data-step="3">
+      <fieldset class="accent-4">
+        <legend>D. Declaration &amp; Submit</legend>
+
+        <div class="field wide" data-group="consent">
+          <label class="check" for="consent">
+            <input type="checkbox" id="consent" name="consent" value="Yes" required>
+            <span>The farmer confirms this information is true and agrees that it may be used for the project. <span class="req">*</span></span>
+          </label>
+          <span class="err-msg" role="alert"></span>
+        </div>
+      </fieldset>
+
+      <p id="msg" role="status"></p>
+
+      <div class="nav-row">
+        <button type="button" class="btn-back">&larr; Back</button>
+        <button type="button" id="send">Submit farmer record</button>
+      </div>
+    </section>
+  </form>
+
+  <!-- Admin / Saved Records Section -->
+  <section id="admin" hidden>
+    <p id="count"></p>
+    <button type="button" id="dl">Download records (CSV)</button>
+  </section>
+</main>
+
+<script>
+// Exact original CSV column list preserved (without signature)
+const cols=['submitted','company','owner','sex','id_number','email','dob','phone','physical','postal','district','area','hectares','quality','quantity','irrigation','organic','consent','project_location','village','ha_planted','trees','source','quality_basis','supply','cert_body','cert_no','notes','nearest_district'];
+
+const f=document.getElementById('f');
+const send=document.getElementById('send');
+const msg=document.getElementById('msg');
+const steps=Array.from(document.querySelectorAll('.form-step'));
+const stepInds=Array.from(document.querySelectorAll('.step-item'));
+let currentStep=0;
+
+// Consent & Privacy Modals Logic
+const appMain=document.getElementById('appMain');
+const consentModal=document.getElementById('consentModal');
+const dpaConsent=document.getElementById('dpaConsent');
+const continueBtn=document.getElementById('continueBtn');
+const privacyModal=document.getElementById('privacyModal');
+const openPrivacy=document.getElementById('openPrivacy');
+const closePrivacy=document.getElementById('closePrivacy');
+
+dpaConsent.addEventListener('change',()=>{
+  continueBtn.disabled=!dpaConsent.checked;
+});
+continueBtn.addEventListener('click',()=>{
+  if(!dpaConsent.checked)return;
+  consentModal.classList.add('hidden');
+  appMain.classList.remove('blurred');
+  appMain.removeAttribute('inert');
+  const firstInput=steps[0].querySelector('input,select,textarea');
+  if(firstInput)firstInput.focus();
+});
+openPrivacy.addEventListener('click',e=>{
+  e.preventDefault();
+  privacyModal.classList.remove('hidden');
+});
+closePrivacy.addEventListener('click',()=>{
+  privacyModal.classList.add('hidden');
+});
+
+// Validation Helpers
+function setFieldState(el,errorText){
+  const wrap=el.closest('.field');
+  const errEl=wrap?wrap.querySelector('.err-msg'):null;
+  if(errorText){
+    el.classList.add('is-invalid');
+    el.classList.remove('is-valid');
+    if(errEl){errEl.textContent=errorText;errEl.classList.add('show');}
+    return false;
+  }else{
+    el.classList.remove('is-invalid');
+    if(el.value!=='' && el.type!=='checkbox'){
+      el.classList.add('is-valid');
+    }else{
+      el.classList.remove('is-valid');
+    }
+    if(errEl){errEl.textContent='';errEl.classList.remove('show');}
+    return true;
+  }
+}
+
+function setGroupState(groupName,errorText){
+  const wrap=document.querySelector(`.field[data-group="${groupName}"]`);
+  if(!wrap)return true;
+  const errEl=wrap.querySelector('.err-msg');
+  if(errorText){
+    if(errEl){errEl.textContent=errorText;errEl.classList.add('show');}
+    return false;
+  }else{
+    if(errEl){errEl.textContent='';errEl.classList.remove('show');}
+    return true;
+  }
+}
+
+function validateInput(el){
+  const name=el.name;
+  const val=(el.value||'').trim();
+
+  if(el.type==='checkbox'){
+    if(name==='consent'){
+      return setGroupState('consent',el.checked?'':'Please confirm that this information is true and may be used for the project.');
+    }
+    if(name==='source'){
+      const checked=f.querySelectorAll('input[name="source"]:checked').length;
+      return setGroupState('source',checked>0?'':'Please select at least one water source.');
+    }
+    if(name==='irrigation'){
+      const checked=f.querySelectorAll('input[name="irrigation"]:checked').length;
+      return setGroupState('irrigation',checked>0?'':'Please select at least one irrigation option (item 14).');
+    }
+    return true;
+  }
+
+  // Optional fields
+  if(!el.required && val===''){
+    return setFieldState(el,'');
+  }
+
+  // Required empty check
+  if(el.required && val===''){
+    return setFieldState(el,'This field is required.');
+  }
+
+  // Specific rules
+  if(name==='id_number'){
+    if(!/^[a-zA-Z0-9]+$/.test(val)){
+      return setFieldState(el,'Identity number must be alphanumeric (no spaces or special characters).');
+    }
+    if(/^\d+$/.test(val) && val.length!==9){
+      return setFieldState(el,'Numeric Omang ID must be exactly 9 digits (or enter a valid passport number).');
+    }
+    if(val.length<6){
+      return setFieldState(el,'Identity number must be at least 6 characters.');
+    }
+  }
+
+  if(name==='email' && val!==''){
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)){
+      return setFieldState(el,'Please enter a valid email address (e.g. name@example.com).');
+    }
+  }
+
+  if(name==='dob'){
+    const dobDate=new Date(val+'T00:00:00');
+    const today=new Date();
+    if(isNaN(dobDate.getTime()) || dobDate>=today){
+      return setFieldState(el,'Please enter a valid past date of birth.');
+    }
+    let age=today.getFullYear()-dobDate.getFullYear();
+    const m=today.getMonth()-dobDate.getMonth();
+    if(m<0 || (m===0 && today.getDate()<dobDate.getDate()))age--;
+    if(age<18){
+      return setFieldState(el,'Farmer must be at least 18 years old.');
+    }
+  }
+
+  if(name==='phone'){
+    if(!/^[+0-9 ]{7,16}$/.test(val)){
+      return setFieldState(el,'Enter a valid phone number (7–16 digits, spaces, or leading +).');
+    }
+  }
+
+  if(name==='hectares' || name==='ha_planted'){
+    const num=Number(val);
+    if(isNaN(num) || num<0){
+      return setFieldState(el,'Please enter a non-negative number.');
+    }
+    const haDed=Number(f.elements['hectares'].value);
+    const haPl=Number(f.elements['ha_planted'].value);
+    if(f.elements['hectares'].value!=='' && f.elements['ha_planted'].value!=='' && !isNaN(haDed) && !isNaN(haPl)){
+      if(haPl>haDed){
+        setFieldState(f.elements['ha_planted'],'Hectares planted cannot exceed hectares dedicated for Moringa.');
+        if(name==='ha_planted')return false;
+      }else{
+        setFieldState(f.elements['ha_planted'],'');
+      }
+    }
+  }
+
+  if(name==='trees'){
+    const num=Number(val);
+    if(isNaN(num) || num<0 || !Number.isInteger(num)){
+      return setFieldState(el,'Number of trees must be a non-negative whole number.');
+    }
+  }
+
+  return setFieldState(el,'');
+}
+
+function validateStep(stepIndex){
+  const stepEl=steps[stepIndex];
+  const fields=Array.from(stepEl.querySelectorAll('input,select,textarea'));
+  let valid=true;
+  let firstInvalid=null;
+
+  const checkedGroups=new Set();
+  for(const el of fields){
+    if(el.type==='checkbox' && (el.name==='source' || el.name==='irrigation')){
+      if(checkedGroups.has(el.name))continue;
+      checkedGroups.add(el.name);
+    }
+    const ok=validateInput(el);
+    if(!ok && valid){
+      valid=false;
+      firstInvalid=el;
+    }
+  }
+
+  if(!valid && firstInvalid){
+    firstInvalid.focus();
+  }
+  return valid;
+}
+
+// Attach real-time validation listeners
+f.querySelectorAll('input,select,textarea').forEach(el=>{
+  const evt=el.type==='checkbox' || el.tagName==='SELECT'?'change':'input';
+  el.addEventListener(evt,()=>validateInput(el));
+  el.addEventListener('blur',()=>validateInput(el));
+});
+
+// Multi-step Navigation
+function showStep(index){
+  steps.forEach((s,i)=>s.classList.toggle('active',i===index));
+  stepInds.forEach((ind,i)=>{
+    ind.classList.toggle('active',i===index);
+    ind.classList.toggle('done',i<index);
+  });
+  currentStep=index;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.querySelectorAll('.btn-next').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    if(validateStep(currentStep) && currentStep<steps.length-1){
+      showStep(currentStep+1);
+    }
+  });
+});
+
+document.querySelectorAll('.btn-back').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    if(currentStep>0)showStep(currentStep-1);
+  });
+});
+
+// Record Saving & Local Storage Fallback + CSV Export
+const STORAGE_KEY='moringa_farmer_records_v1';
+let rows=[];
+try{rows=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]')}catch(e){rows=[]}
+
+function updateAdmin(){
+  const admin=document.getElementById('admin');
+  const count=document.getElementById('count');
+  admin.hidden=rows.length===0;
+  count.textContent='Records collected: '+rows.length;
+}
+updateAdmin();
+
+f.addEventListener('submit',e=>e.preventDefault());
+
+send.addEventListener('click',async()=>{
+  if(!validateStep(currentStep))return;
+  const data=new FormData(f);
+  const rec=Object.fromEntries(data);
+  rec.source=data.getAll('source').join('; ');
+  rec.irrigation=data.getAll('irrigation').join('; ');
+  rec.consent=f.elements['consent'].checked?'Yes':'No';
+  rec.submitted=new Date().toISOString();
+
+  send.disabled=true;
+  msg.className='show ok';
+  msg.textContent='Saving farmer record…';
+
+  try{
+    rows.push(rec);
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(rows));
+    updateAdmin();
+    f.reset();
+    f.querySelectorAll('.is-valid,.is-invalid').forEach(el=>el.classList.remove('is-valid','is-invalid'));
+    f.querySelectorAll('.err-msg').forEach(el=>{el.textContent='';el.classList.remove('show');});
+    msg.className='show ok';
+    msg.textContent='Record saved successfully. Thank you for submitting your information.';
+  }catch(e){
+    msg.className='show err';
+    msg.textContent='Could not save record locally. Please check your browser storage settings and try again.';
+  }
+  send.disabled=false;
+});
+
+document.getElementById('dl').addEventListener('click',()=>{
+  const cell=v=>{
+    let t=String(v??'');
+    if(/^[=+\-@]/.test(t))t="'"+t;
+    return '"'+t.replace(/"/g,'""')+'"';
+  };
+  const csv=[cols.join(','),...rows.map(r=>cols.map(c=>cell(r[c])).join(','))].join('\r\n');
+  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='moringa_farmers.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+});
+</script>
+</body>
+</html>
